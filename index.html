@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- The clips on CloudFront are only served to requests that name this site. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Timeless Mumbai AR</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+  <!-- crossorigin lets js/arbook.js see MindAR's start-up errors and report them. -->
+  <script crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-image-aframe.prod.js"></script>
+
+  <style>
+    body, html { margin: 0; padding: 0; overflow: hidden; }
+
+    /* Loading and problem screen. It covers the page until the camera view is ready. */
+    .ar-cover {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: center;
+      box-sizing: border-box; padding: 24px;
+      background: #14110f; color: #f4efe9;
+      font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+    .ar-cover-box { width: 100%; max-width: 340px; }
+    .ar-cover-title { margin: 0 0 10px; font-size: 20px; line-height: 1.25; font-weight: 600; }
+    .ar-cover-body { margin: 0; }
+    .ar-cover-bar {
+      height: 4px; margin: 18px auto 0; max-width: 220px;
+      border-radius: 2px; background: rgba(244, 239, 233, 0.2); overflow: hidden;
+    }
+    .ar-cover-fill { height: 100%; width: 0; background: #f4efe9; transition: width 0.2s linear; }
+    .ar-cover-button {
+      margin-top: 22px; padding: 11px 26px; border: 0; border-radius: 22px;
+      background: #f4efe9; color: #14110f; font: inherit; font-weight: 600;
+    }
+
+    /* Short message at the bottom of the camera view. */
+    .ar-toast {
+      position: fixed; left: 50%; bottom: 24px; z-index: 10;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      display: none; box-sizing: border-box; max-width: 86vw; padding: 10px 16px;
+      border-radius: 20px; background: rgba(20, 17, 15, 0.8); color: #fff;
+      font: 15px/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <a-scene
+  mindar-image="imageTargetSrc: assets/targets.v2.mind; autoStart: false; uiLoading: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001;"
+  color-space="sRGB"
+  renderer="colorManagement: true, physicallyCorrectLights"
+  vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <img id="preview-image" src="assets/play.png" />
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+  </a-scene>
+  <script src="js/media.js?v=2"></script>
+  <script src="js/arbook.js?v=2"></script>
+</body>
+</html>
